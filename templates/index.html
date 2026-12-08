@@ -3,46 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClimateWatch</title>
+    <title>Climate Data</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
-    <header>
-        <h1>🌍 ClimateWatch</h1>
-        <p>Explore Historical Weather Data</p>
-    </header>
-
-    <main>
-        <section class="search-box">
-            <h2>Weather Analysis</h2>
-
-            <form id="weatherForm">
-                <label>City</label>
-                <input type="text" id="city" placeholder="Enter a city..." required>
-
-                <label>Start Date</label>
-                <input type="date" id="startDate" required>
-
-                <label>End Date</label>
-                <input type="date" id="endDate" required>
-
-                <button type="submit">Analyze Weather</button>
-            </form>
-        </section>
-
-        <section class="results">
-            <h2>Analysis Results</h2>
-            <div id="result">
-                Your weather analysis will appear here.
+    <div class="dashboard">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark"></span>
+                <div>
+                    <p class="eyebrow">EARTH SYSTEMS</p>
+                    <h1>CLIMATE DATA</h1>
+                </div>
             </div>
-        </section>
-    </main>
+            <div class="status"><span class="status-dot"></span>LIVE</div>
+        </header>
 
-    <footer>
-        <p>ClimateWatch © 2026 | Protect Our Planet 🌱</p>
-    </footer>
+        <main class="content">
+            <section class="panel analysis-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-index">01 / INPUT</p>
+                        <h2>Weather Analysis</h2>
+                    </div>
+                </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+                <form id="weatherForm" method="post">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="ENTER CITY..." value="{{ city or '' }}" required>
+
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="start_date" required>
+
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate" name="end_date" required>
+
+                    <button type="submit"><span>Analyze Weather</span><span>↗</span></button>
+                </form>
+            </section>
+
+            <section class="panel results-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-index">02 / OUTPUT</p>
+                        <h2>Analysis Results</h2>
+                    </div>
+                    <span class="coordinates">SYS. 404.52</span>
+                </div>
+
+                <div class="orbital-display" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="earth"></div>
+                </div>
+
+                <div id="result" class="result-data">
+
+
+                    {% if error %}
+                        <span class="result-label">ERROR</span>
+                        <strong>{{ error }}</strong>
+
+                    {% elif result %}
+
+                        <span class="result-label">LOCATION</span>
+                        <strong>{{ result.city }}, {{ result.country }}</strong>
+
+                        <span class="result-range">
+                            {{ result.start_date }} - {{ result.end_date }}
+                        </span>
+
+                        <br>
+
+                        <span class="result-label">AVERAGE TEMPERATURE</span>
+                        <strong>{{ result.average_temp }} °C</strong>
+
+                        <br>
+
+                        <span class="result-label">TOTAL RAINFALL</span>
+                        <strong>{{ result.total_rain }} mm</strong>
+
+                        <br>
+
+                        <span class="result-label">GEMINI AI ANALYSIS</span>
+                        <p>{{ result.analysis }}</p>
+
+                    {% else %}
+
+                        <span class="result-label">STATUS</span>
+                        <strong>AWAITING DATA</strong>
+                        <span class="result-range">
+                            Select location and date range
+                        </span>
+
+                    {% endif %}
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>CLIMATEWATCH / 2026</span>
+            <span>GLOBAL MONITORING NETWORK</span>
+        </footer>
+    </div>
 </body>
 </html>
+
